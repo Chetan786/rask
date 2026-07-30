@@ -8,37 +8,20 @@
 // nothing here ever has to mix error vocabularies.
 
 // Parsed patch built by the handler; the store never sees wire strings.
+// All-defaulted, so `TaskPatch {}` is the empty patch (FD3).
 struct TaskPatch {
-    status: Status?
-    priority: Priority?
-    assignee: UserId?
-    clear_assignee: bool
-    add_tags: Vec<string>
-}
-
-extend TaskPatch {
-    func new() -> TaskPatch {
-        return TaskPatch {
-            status: none,
-            priority: none,
-            assignee: none,
-            clear_assignee: false,
-            add_tags: Vec.new(),
-        }
-    }
+    status: Status? = none
+    priority: Priority? = none
+    assignee: UserId? = none
+    clear_assignee: bool = false
+    add_tags: Vec<string> = Vec.new()
 }
 
 struct ListFilter {
-    status: Status?
-    priority: Priority?
-    offset: usize
-    limit: usize
-}
-
-extend ListFilter {
-    func new() -> ListFilter {
-        return ListFilter { status: none, priority: none, offset: 0, limit: 50 }
-    }
+    status: Status? = none
+    priority: Priority? = none
+    offset: usize = 0
+    limit: usize = 50
 }
 
 struct Store {
@@ -58,9 +41,9 @@ extend Store {
             by_id: Map.new(),
             users: Map.new(),
             projects: Map.new(),
-            next_task: TaskId { value: 1 },
-            next_user: UserId { value: 1 },
-            next_project: ProjectId { value: 1 },
+            next_task: TaskId(1),
+            next_user: UserId(1),
+            next_project: ProjectId(1),
         }
     }
 
@@ -73,15 +56,12 @@ extend Store {
         const id = self.next_task
         self.next_task = self.next_task.next()
 
+        // status/assignee/deps/tags fill from Task's declared defaults (FD1).
         const task = Task {
             id: id,
             title: title,
             project: project,
             priority: priority,
-            status: Status.Open,
-            assignee: none,
-            deps: Vec.new(),
-            tags: Vec.new(),
             created_at: now_millis(),
         }
 

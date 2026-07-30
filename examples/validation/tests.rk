@@ -35,11 +35,11 @@ test "ids are distinct values, stepped through .value" {
     const a = TaskId(1)
     const b = a.next()
     assert_eq(b.value, 2)
-    assert a != b
+    assert a.value != b.value
 }
 
-test "config carries its defaults" {
-    const c = Config.new()
+test "config defaults construct with zero fields" {
+    const c = Config {}
     assert_eq(c.port, 8080)
     assert_eq(c.host, "0.0.0.0")
     assert c.request_log

@@ -2,9 +2,10 @@
 // Turning values and errors into HTTP responses. One place for the
 // Content-Type header and the error-to-status mapping.
 //
-// json.encode is called at each call site rather than through a
-// `<T: Encode>` helper — the checker rejects the Encode bound at the call
-// site (see FINDINGS), but `json.encode` itself takes any encodable value.
+// The generic `json_response<T: Encode>` form type-checks now, but a generic
+// function instantiated at many DTO types collides at codegen
+// (DuplicateDefinition) — see FINDINGS — so the helper takes an
+// already-encoded string and handlers call `json.encode` at the site.
 
 import http
 import json

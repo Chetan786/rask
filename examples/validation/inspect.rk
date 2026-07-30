@@ -41,8 +41,8 @@ func handle_inspect() -> Response or ApiError {
         BuildInfo { version: "0.1.0", commit: "dev" } as any Inspectable,
     ])
 
-    // StringBuilder (canonical-patterns' pick for this) isn't reachable from
-    // user code yet — see FINDINGS — so collect and join instead.
+    // StringBuilder resolves now, but push() with an interpolated string
+    // drops leading characters at runtime (FINDINGS) — so collect and join.
     mut lines = Vec.new()
     for it in items {
         lines.push(it.describe())
